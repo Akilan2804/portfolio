@@ -91,6 +91,7 @@ export const portfolioData = {
         ],
         imageUrl: "/projects/flow-ops-logo.jpg",
         imageStyle: { transform: "translateY(8%) scale(1.06)" },
+        previewStyle: { backgroundColor: "#ffffff" },
         screenshots: [
           "/projects/flow-ops-1.jpg",
           "/projects/flow-ops-2.jpg",

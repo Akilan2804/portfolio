@@ -261,6 +261,7 @@ export default function App() {
 
                     <div
                       className="project-preview"
+                      style={project.previewStyle}
                       onClick={() => openProjectModal(project)}
                       role="button"
                       tabIndex={0}
