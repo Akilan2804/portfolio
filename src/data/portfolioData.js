@@ -41,7 +41,7 @@ export const portfolioData = {
           "React and Capacitor app for web, Android, and iOS with transactions, budgets, savings goals, CSV exports, and shared family workspaces.",
           "Integrated Spring AI finance assistant with consent-controlled, authorization-scoped retrieval and confirm-before-action.",
         ],
-        imageUrl: "", // Add screenshot path (e.g. "/projects/pennywise.png")
+        imageUrl: "/projects/pennywise.png",
         githubUrl: "https://github.com/Akilan2804/Penny-Wise",
         liveUrl: "https://penny-wise-two-rho.vercel.app",
       },
