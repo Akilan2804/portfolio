@@ -6,9 +6,7 @@ export const portfolioData = {
     taglineTop: "BUILDING RELIABLE",
     taglineBottom: "FULL-STACK APPLICATIONS",
     monogramLeft: "A",
-    monogramRight: "A",
-    portfolioLabel: "PORTFOLIO",
-    year: "2026",
+    monogramRight: "K",
     resumeUrl: "/Akilan_A_Resume.pdf", // Place your PDF in public/Akilan_A_Resume.pdf
     navLinks: [
       { label: "Projects", href: "#projects" },
@@ -20,8 +18,7 @@ export const portfolioData = {
   },
 
   hero: {
-    firstName: "AKILAN",
-    lastName: "A",
+    name: "AKILAN A",
     role: "JAVA FULL STACK DEVELOPER",
     summary:
       "Fresher full-stack developer with a strong foundation in Java, Spring Boot, REST APIs, SQL/NoSQL databases, and React.js.",

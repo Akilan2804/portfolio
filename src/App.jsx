@@ -135,10 +135,6 @@ export default function App() {
             </a>
 
             <div className="header-right">
-              <div className="header-year">
-                <div>{header.portfolioLabel}</div>
-                <div>{header.year}</div>
-              </div>
               <div className="header-actions">
                 <a href={header.resumeUrl} download className="resume-pill">
                   <Download size={12} />
@@ -181,11 +177,7 @@ export default function App() {
           <div className="container">
             <div className="hero-grid">
               <div className="hero-content">
-                <h1 className="hero-name">
-                  {hero.firstName}
-                  <br />
-                  {hero.lastName}
-                </h1>
+                <h1 className="hero-name">{hero.name}</h1>
                 <p className="hero-role">{hero.role}</p>
                 <p className="hero-summary">{hero.summary}</p>
                 <div className="hero-line" />
@@ -197,7 +189,9 @@ export default function App() {
                     <img src={hero.photoUrl} alt={hero.photoAlt} className="hero-photo" />
                   ) : (
                     <div className="hero-photo-placeholder">
-                      <div className="hero-photo-monogram">A / A</div>
+                      <div className="hero-photo-monogram">
+                        {header.monogramLeft} / {header.monogramRight}
+                      </div>
                       <div className="hero-photo-note">[ Photo Placeholder ]</div>
                     </div>
                   )}
