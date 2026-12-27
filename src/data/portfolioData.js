@@ -73,19 +73,6 @@ export const portfolioData = {
         githubUrl: "https://github.com/Akilan2804/FlowOps",
         liveUrl: "https://flowops-web.vercel.app",
       },
-      {
-        number: "04",
-        title: "IOV CYBERSECURITY",
-        category: "Internet of Vehicles Threat Assessment",
-        tech: ["Security Analysis", "V2X Trust", "Data Validation"],
-        highlights: [
-          "Developed a framework to assess Internet of Vehicles vulnerabilities to DoS, spoofing, and data injection attacks and their impact on V2X trust.",
-          "Proposed practical mitigations for communication security and vehicle-to-everything data validation.",
-        ],
-        imageUrl: "", // Add screenshot path
-        githubUrl: "", // Add GitHub repository URL
-        liveUrl: "", // Add live demo URL
-      },
     ],
   },
 
@@ -125,7 +112,7 @@ export const portfolioData = {
     heading: "INTERNSHIP & ACADEMIC SNAPSHOT",
     stats: [
       { value: "4", label: "INTERNSHIPS COMPLETED" },
-      { value: "4", label: "FULL-STACK & TECH PROJECTS" },
+      { value: "3", label: "FULL-STACK & TECH PROJECTS" },
       { value: "7.6", label: "B.E. CSE CGPA (2026)" },
     ],
     quote: {
