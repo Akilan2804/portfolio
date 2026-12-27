@@ -75,11 +75,9 @@ button {
 /* Header: Clean 1-row editorial bar matching reference */
 .site-header {
   padding: 28px 0 18px;
-  position: sticky;
-  top: 0;
+  position: relative;
   z-index: 40;
-  background-color: rgba(243, 244, 241, 0.94);
-  backdrop-filter: blur(8px);
+  background-color: var(--bg);
 }
 
 .header-top {
@@ -162,14 +160,15 @@ button {
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--accent);
-  border: 1px solid var(--accent);
-  transition: background-color 0.2s ease, color 0.2s ease;
+  color: var(--ink);
+  border: 1px solid var(--border);
+  background: transparent;
+  transition: border-color 0.2s ease, color 0.2s ease;
 }
 
 .resume-pill:hover {
-  background-color: var(--accent);
-  color: #ffffff;
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 .menu-toggle-btn {
