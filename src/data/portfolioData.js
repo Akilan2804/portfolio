@@ -55,7 +55,7 @@ export const portfolioData = {
           "Industry and era filters loading 8,000+ films from TMDB, hover inspector card with trailers, and a Decision Compass mood picker.",
           "JWT cookie authentication via Supabase Auth, per-account PostgreSQL library, and API security with Zod, Helmet, and rate limiting.",
         ],
-        imageUrl: "", // Add screenshot path
+        imageUrl: "/projects/watch-compass.jpg",
         githubUrl: "https://github.com/Akilan2804/Watch-Compass",
         liveUrl: "https://watch-compass-web.vercel.app",
       },
