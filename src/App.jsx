@@ -7,6 +7,7 @@ import {
   Database,
   Download,
   ExternalLink,
+  Image,
   Layout,
   Mail,
   MapPin,
@@ -110,6 +111,14 @@ export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [showAllProjects, setShowAllProjects] = useState(false);
   const [selectedProject, setSelectedProject] = useState(null);
+  const [showScreenshots, setShowScreenshots] = useState(false);
+  const [activeScreenshot, setActiveScreenshot] = useState(0);
+
+  const openProjectModal = (project) => {
+    setSelectedProject(project);
+    setShowScreenshots(false);
+    setActiveScreenshot(0);
+  };
 
   useEffect(() => {
     if (!selectedProject) return;
@@ -252,13 +261,13 @@ export default function App() {
 
                     <div
                       className="project-preview"
-                      onClick={() => setSelectedProject(project)}
+                      onClick={() => openProjectModal(project)}
                       role="button"
                       tabIndex={0}
                       onKeyDown={(e) => {
                         if (e.key === "Enter" || e.key === " ") {
                           e.preventDefault();
-                          setSelectedProject(project);
+                          openProjectModal(project);
                         }
                       }}
                       aria-label={`View details for ${project.title}`}
@@ -309,7 +318,7 @@ export default function App() {
                       <button
                         type="button"
                         className="details-btn"
-                        onClick={() => setSelectedProject(project)}
+                        onClick={() => openProjectModal(project)}
                       >
                         Details
                       </button>
@@ -576,8 +585,47 @@ export default function App() {
                 ) : (
                   <span className="link-placeholder">[Add Live Demo URL]</span>
                 )}
+
+                {selectedProject.screenshots?.length > 0 && (
+                  <button
+                    type="button"
+                    className={`screenshot-toggle-btn ${showScreenshots ? "is-active" : ""}`}
+                    onClick={() => setShowScreenshots((prev) => !prev)}
+                  >
+                    <Image size={13} />
+                    <span>
+                      {showScreenshots
+                        ? "Hide Screenshots"
+                        : `Screenshots (${selectedProject.screenshots.length})`}
+                    </span>
+                  </button>
+                )}
               </div>
             </div>
+
+            {showScreenshots && selectedProject.screenshots?.length > 0 && (
+              <div className="modal-gallery">
+                <div className="modal-gallery-main">
+                  <img
+                    src={selectedProject.screenshots[activeScreenshot]}
+                    alt={`${selectedProject.title} screenshot ${activeScreenshot + 1}`}
+                  />
+                </div>
+                <div className="modal-gallery-thumbs">
+                  {selectedProject.screenshots.map((src, idx) => (
+                    <button
+                      key={src}
+                      type="button"
+                      className={`modal-thumb-btn ${idx === activeScreenshot ? "is-active" : ""}`}
+                      onClick={() => setActiveScreenshot(idx)}
+                      aria-label={`View screenshot ${idx + 1}`}
+                    >
+                      <img src={src} alt={`${selectedProject.title} thumbnail ${idx + 1}`} />
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
         </div>
       )}

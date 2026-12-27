@@ -950,6 +950,76 @@ button {
   color: var(--ink);
 }
 
+.screenshot-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: transparent;
+  border: 1px solid var(--accent);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.screenshot-toggle-btn:hover,
+.screenshot-toggle-btn.is-active {
+  background-color: var(--accent);
+  color: #ffffff;
+}
+
+.modal-gallery {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+
+.modal-gallery-main {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.modal-gallery-main img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.modal-gallery-thumbs {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.modal-thumb-btn {
+  padding: 0;
+  border: 1.5px solid var(--border);
+  background: var(--bg-card);
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  transition: border-color 0.2s ease;
+}
+
+.modal-thumb-btn.is-active,
+.modal-thumb-btn:hover {
+  border-color: var(--accent);
+}
+
+.modal-thumb-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
 /* Responsive */
 @media (max-width: 980px) {
   .hero-grid {
