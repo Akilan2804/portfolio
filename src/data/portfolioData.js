@@ -42,8 +42,8 @@ export const portfolioData = {
           "Integrated Spring AI finance assistant with consent-controlled, authorization-scoped retrieval and confirm-before-action.",
         ],
         imageUrl: "", // Add screenshot path (e.g. "/projects/pennywise.png")
-        githubUrl: "", // Add GitHub repository URL
-        liveUrl: "", // Add live demo URL
+        githubUrl: "https://github.com/Akilan2804/Penny-Wise",
+        liveUrl: "https://penny-wise-two-rho.vercel.app",
       },
       {
         number: "02",
@@ -56,8 +56,8 @@ export const portfolioData = {
           "JWT cookie authentication via Supabase Auth, per-account PostgreSQL library, and API security with Zod, Helmet, and rate limiting.",
         ],
         imageUrl: "", // Add screenshot path
-        githubUrl: "", // Add GitHub repository URL
-        liveUrl: "", // Add live demo URL
+        githubUrl: "https://github.com/Akilan2804/Watch-Compass",
+        liveUrl: "https://watch-compass-web.vercel.app",
       },
       {
         number: "03",
@@ -70,8 +70,8 @@ export const portfolioData = {
           "Designed the client/API/data architecture, built REST endpoints, and created a responsive Tailwind CSS interface.",
         ],
         imageUrl: "", // Add screenshot path
-        githubUrl: "", // Add GitHub repository URL
-        liveUrl: "", // Add live demo URL
+        githubUrl: "https://github.com/Akilan2804/FlowOps",
+        liveUrl: "https://flowops-web.vercel.app",
       },
       {
         number: "04",
