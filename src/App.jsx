@@ -184,18 +184,18 @@ export default function App() {
               </div>
 
               <div className="hero-visual">
-                <div className="hero-circle">
-                  {hero.photoUrl ? (
-                    <img src={hero.photoUrl} alt={hero.photoAlt} className="hero-photo" />
-                  ) : (
+                {hero.photoUrl ? (
+                  <img src={hero.photoUrl} alt={hero.photoAlt} className="hero-photo" />
+                ) : (
+                  <div className="hero-circle">
                     <div className="hero-photo-placeholder">
                       <div className="hero-photo-monogram">
                         {header.monogramLeft} / {header.monogramRight}
                       </div>
                       <div className="hero-photo-note">[ Photo Placeholder ]</div>
                     </div>
-                  )}
-                </div>
+                  </div>
+                )}
               </div>
             </div>
           </div>

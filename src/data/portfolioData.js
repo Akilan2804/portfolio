@@ -22,8 +22,7 @@ export const portfolioData = {
     role: "JAVA FULL STACK DEVELOPER",
     summary:
       "Fresher full-stack developer with a strong foundation in Java, Spring Boot, REST APIs, SQL/NoSQL databases, and React.js.",
-    // Leave blank to show the placeholder inside the green circle; add "/photo.jpg" once placed in public/
-    photoUrl: "",
+    photoUrl: "/photo.jpg",
     photoAlt: "Akilan A portrait",
   },
 
