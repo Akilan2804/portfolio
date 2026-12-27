@@ -276,6 +276,7 @@ export default function App() {
                         <img
                           src={project.imageUrl}
                           alt={`${project.title} preview`}
+                          style={project.imageStyle}
                           loading="lazy"
                           decoding="async"
                         />

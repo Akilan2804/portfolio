@@ -90,6 +90,7 @@ export const portfolioData = {
           "Optimized backend analytics by consolidating multiple COUNT queries into GROUP BY aggregations and tuned JVM/Tomcat memory limits for stable Docker deployment on Render alongside Vercel static hosting.",
         ],
         imageUrl: "/projects/flow-ops-logo.jpg",
+        imageStyle: { transform: "translateY(8%) scale(1.06)" },
         screenshots: [
           "/projects/flow-ops-1.jpg",
           "/projects/flow-ops-2.jpg",
