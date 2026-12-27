@@ -69,7 +69,7 @@ export const portfolioData = {
           "Role-based access control with separate Admin, Manager, and Employee views plus progress, due-date, and priority dashboards.",
           "Designed the client/API/data architecture, built REST endpoints, and created a responsive Tailwind CSS interface.",
         ],
-        imageUrl: "", // Add screenshot path
+        imageUrl: "/projects/flow-ops.jpg",
         githubUrl: "https://github.com/Akilan2804/FlowOps",
         liveUrl: "https://flowops-web.vercel.app",
       },
