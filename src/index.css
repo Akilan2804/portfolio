@@ -271,9 +271,9 @@ button {
 .hero-visual {
   position: relative;
   display: flex;
-  justify-content: center;
+  justify-content: flex-end;
   align-items: flex-end;
-  min-height: 360px;
+  min-height: 420px;
 }
 
 .hero-circle {
@@ -290,11 +290,12 @@ button {
 }
 
 .hero-photo {
-  width: min(390px, 86vw);
-  max-height: 430px;
+  width: min(460px, 95vw);
+  max-height: 500px;
   object-fit: contain;
-  object-position: bottom center;
+  object-position: bottom right;
   mix-blend-mode: multiply;
+  filter: contrast(1.06) brightness(1.02);
   display: block;
 }
 
