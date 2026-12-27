@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   ArrowRight,
   Code2,
@@ -110,6 +110,15 @@ export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [showAllProjects, setShowAllProjects] = useState(false);
   const [selectedProject, setSelectedProject] = useState(null);
+
+  useEffect(() => {
+    if (!selectedProject) return;
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") setSelectedProject(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [selectedProject]);
 
   const { header, hero, projects, skills, impact, internships, educationAndCerts, contact } =
     portfolioData;
@@ -255,7 +264,12 @@ export default function App() {
                       aria-label={`View details for ${project.title}`}
                     >
                       {project.imageUrl ? (
-                        <img src={project.imageUrl} alt={`${project.title} preview`} />
+                        <img
+                          src={project.imageUrl}
+                          alt={`${project.title} preview`}
+                          loading="lazy"
+                          decoding="async"
+                        />
                       ) : (
                         <ProjectDeviceMockup project={project} index={idx} />
                       )}
