@@ -44,7 +44,7 @@ export const portfolioData = {
           "Integrated an opt-in AI Finance Assistant with explicit user consent controls, authorized-data-only retrieval, and source-period disclosure (OpenAI / deterministic fallback).",
           "Configured CI/CD, observability, and production security with GitHub Actions (oxlint, tsc, vite build, npm audit, mvn test), Flyway migrations, IP rate limiting, structured request logging (X-Request-Id), security headers (CSP, X-Frame-Options), and cloud deployment on Render + Vercel.",
         ],
-        imageUrl: "/projects/pennywise.png",
+        imageUrl: "/projects/pennywise-logo.jpg",
         screenshots: [
           "/projects/pennywise-1.png",
           "/projects/pennywise-2.png",
@@ -67,7 +67,7 @@ export const portfolioData = {
           "Developed a role-protected Requests & Owner Inbox system (/requests, /api/requests) with Zod validation, owner-only RBAC (403 enforcement), and resilient fallback storage.",
           "Optimized performance and production security via React.lazy route code-splitting (reducing the main JS bundle from 501 kB to 321.7 kB / 104.8 kB gzipped), Helmet headers, strict CORS allowlisting, and express-rate-limit (0 npm audit vulnerabilities).",
         ],
-        imageUrl: "/projects/watch-compass.jpg",
+        imageUrl: "/projects/watch-compass-logo.jpg",
         screenshots: [
           "/projects/watch-compass-1.jpg",
           "/projects/watch-compass-2.png",
@@ -89,7 +89,7 @@ export const portfolioData = {
           "Engineered a responsive React + TypeScript frontend with code-splitting (React.lazy + Vite manualChunks), stale-while-revalidate caching, automatic JWT refresh/retry, and real-time in-app notifications via Supabase postgres_changes plus Slack webhook alerts.",
           "Optimized backend analytics by consolidating multiple COUNT queries into GROUP BY aggregations and tuned JVM/Tomcat memory limits for stable Docker deployment on Render alongside Vercel static hosting.",
         ],
-        imageUrl: "/projects/flow-ops.jpg",
+        imageUrl: "/projects/flow-ops-logo.jpg",
         screenshots: [
           "/projects/flow-ops-1.jpg",
           "/projects/flow-ops-2.jpg",
