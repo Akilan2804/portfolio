@@ -7,7 +7,6 @@ import {
   Database,
   Download,
   ExternalLink,
-  Globe,
   Layout,
   Mail,
   MapPin,
@@ -351,14 +350,10 @@ export default function App() {
                     &ldquo;
                   </span>
                   <div>
-                    <p className="quote-text">
-                      {impact.quote.text
-                        ? impact.quote.text
-                        : "[ Quote Placeholder — Add your favorite engineering quote in src/data/portfolioData.js ]"}
-                    </p>
-                    <p className="quote-author">
-                      {impact.quote.author ? impact.quote.author : "ADD AUTHOR"}
-                    </p>
+                    <p className="quote-text">{impact.quote.text}</p>
+                    {impact.quote.author && (
+                      <p className="quote-author">{impact.quote.author}</p>
+                    )}
                   </div>
                 </div>
               </div>
@@ -473,22 +468,6 @@ export default function App() {
                   <div className="contact-label">PHONE</div>
                   <div className="contact-value">
                     <a href={`tel:${contact.phone.replace(/\s+/g, "")}`}>{contact.phone}</a>
-                  </div>
-                </div>
-              </div>
-
-              <div className="contact-row">
-                <Globe size={18} className="contact-icon" />
-                <div>
-                  <div className="contact-label">LINKEDIN</div>
-                  <div className="contact-value">
-                    {contact.linkedin ? (
-                      <a href={contact.linkedin} target="_blank" rel="noreferrer">
-                        {contact.linkedin}
-                      </a>
-                    ) : (
-                      <span>[ Add LinkedIn URL in portfolioData.js ]</span>
-                    )}
                   </div>
                 </div>
               </div>

@@ -116,8 +116,7 @@ export const portfolioData = {
       { value: "7.6", label: "B.E. CSE CGPA (2026)" },
     ],
     quote: {
-      // Leave blank to show a clearly marked placeholder; add your preferred quote anytime.
-      text: "",
+      text: "CHOOSE AN IDEA IN YOUR LIFE. MAKE THAT IDEA YOUR LIFE. THINK ABOUT IT!",
       author: "",
     },
   },
@@ -201,7 +200,6 @@ export const portfolioData = {
     phone: "+91 6384589298",
     github: "https://github.com/Akilan2804",
     githubDisplay: "github.com/Akilan2804",
-    linkedin: "", // Add your LinkedIn profile URL
     location: "Chennai, India",
     ctaText: "LET'S BUILD SOMETHING GREAT TOGETHER",
   },
