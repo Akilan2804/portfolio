@@ -46,8 +46,69 @@ function GitHubIcon({ size = 14, className = "" }) {
   );
 }
 
+function ProjectDeviceMockup({ project, index }) {
+  const variant = index % 3;
+  const barHeights = [34, 58, 42, 76, 62, 92];
+
+  if (variant === 0) {
+    return (
+      <div className="device-frame device-frame--dark">
+        <div className="device-bar">
+          <span>{project.title}</span>
+          <span>JAVA · SPRING BOOT</span>
+        </div>
+        <div className="device-metric">{project.category}</div>
+        <div className="device-sub">{project.tech.slice(0, 4).join(" · ")}</div>
+        <div className="device-chart" aria-hidden="true">
+          {barHeights.map((h, i) => (
+            <span key={i} style={{ height: `${h}%` }} />
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  if (variant === 1) {
+    return (
+      <div className="device-frame device-frame--light">
+        <div className="device-bar">
+          <span>{project.title}</span>
+          <span>60 FPS CANVAS</span>
+        </div>
+        <div className="device-metric" style={{ fontSize: "0.95rem", lineHeight: 1.25 }}>
+          {project.category}
+        </div>
+        <div className="device-sub">{project.tech.slice(0, 4).join(" · ")}</div>
+        <div className="device-chart" aria-hidden="true">
+          {[48, 72, 54, 88, 66, 78].map((h, i) => (
+            <span key={i} style={{ height: `${h}%` }} />
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="device-frame device-frame--phone">
+      <div className="device-bar">
+        <span>{project.title}</span>
+        <span>APP</span>
+      </div>
+      <div className="device-metric" style={{ fontSize: "0.92rem", marginTop: "6px" }}>
+        {project.category}
+      </div>
+      <div className="device-sub">{project.tech.slice(0, 3).join(" · ")}</div>
+      <div className="device-chart" aria-hidden="true">
+        {[40, 62, 74, 52, 86, 94].map((h, i) => (
+          <span key={i} style={{ height: `${h}%` }} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export default function App() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const [showAllProjects, setShowAllProjects] = useState(false);
   const [selectedProject, setSelectedProject] = useState(null);
 
@@ -58,7 +119,7 @@ export default function App() {
 
   return (
     <div className="portfolio-app">
-      {/* Top Editorial Header */}
+      {/* Minimal 1-row Editorial Header */}
       <header className="site-header">
         <div className="container">
           <div className="header-top">
@@ -73,61 +134,42 @@ export default function App() {
               <span className="monogram-right">{header.monogramRight}</span>
             </a>
 
-            <div style={{ display: "flex", justifyContent: "flex-end", alignItems: "center", gap: "12px" }}>
+            <div className="header-right">
               <div className="header-year">
                 <div>{header.portfolioLabel}</div>
                 <div>{header.year}</div>
               </div>
-              <button
-                type="button"
-                className="mobile-menu-btn"
-                onClick={() => setMobileMenuOpen((prev) => !prev)}
-                aria-expanded={mobileMenuOpen}
-                aria-label="Toggle navigation menu"
-              >
-                {mobileMenuOpen ? <X size={16} /> : <Menu size={16} />}
-                <span>Menu</span>
-              </button>
+              <div className="header-actions">
+                <a href={header.resumeUrl} download className="resume-pill">
+                  <Download size={12} />
+                  <span>Resume</span>
+                </a>
+                <button
+                  type="button"
+                  className="menu-toggle-btn"
+                  onClick={() => setMenuOpen((prev) => !prev)}
+                  aria-expanded={menuOpen}
+                  aria-label="Toggle navigation menu"
+                >
+                  {menuOpen ? <X size={13} /> : <Menu size={13} />}
+                  <span>Menu</span>
+                </button>
+              </div>
             </div>
           </div>
 
-          {/* Desktop Navigation */}
-          <nav className="header-nav-row" aria-label="Primary navigation">
-            {header.navLinks.map((link) => (
-              <a key={link.href} href={link.href} className="nav-link">
-                {link.label}
-              </a>
-            ))}
-            <a href={header.resumeUrl} download className="resume-btn">
-              <Download size={14} />
-              <span>Resume</span>
-            </a>
-          </nav>
-
-          {/* Mobile Navigation Drawer */}
-          {mobileMenuOpen && (
-            <nav className="mobile-nav-drawer" aria-label="Mobile navigation">
+          {menuOpen && (
+            <nav className="nav-drawer" aria-label="Primary navigation">
               {header.navLinks.map((link) => (
                 <a
                   key={link.href}
                   href={link.href}
                   className="nav-link"
-                  onClick={() => setMobileMenuOpen(false)}
+                  onClick={() => setMenuOpen(false)}
                 >
                   {link.label}
                 </a>
               ))}
-              <div>
-                <a
-                  href={header.resumeUrl}
-                  download
-                  className="resume-btn"
-                  onClick={() => setMobileMenuOpen(false)}
-                >
-                  <Download size={14} />
-                  <span>Download Resume</span>
-                </a>
-              </div>
             </nav>
           )}
         </div>
@@ -146,17 +188,7 @@ export default function App() {
                 </h1>
                 <p className="hero-role">{hero.role}</p>
                 <p className="hero-summary">{hero.summary}</p>
-                <div className="accent-bar" />
-                <div className="hero-actions">
-                  <a href="#projects" className="btn-primary">
-                    <span>View Projects</span>
-                    <ArrowRight size={14} />
-                  </a>
-                  <a href={header.resumeUrl} download className="btn-outline">
-                    <Download size={14} />
-                    <span>Download Resume</span>
-                  </a>
-                </div>
+                <div className="hero-line" />
               </div>
 
               <div className="hero-visual">
@@ -175,13 +207,17 @@ export default function App() {
           </div>
         </section>
 
-        {/* Selected Projects Section */}
+        {/* Selected Projects */}
         <section id="projects" className="projects-section">
           <div className="container">
             <div className="projects-layout">
               <div className="projects-sidebar">
                 <div>
-                  <h2 className="section-title">{projects.heading}</h2>
+                  <h2 className="section-title">
+                    SELECTED
+                    <br />
+                    PROJECTS
+                  </h2>
                   <div className="accent-bar" />
                   <p className="projects-intro">{projects.intro}</p>
                 </div>
@@ -192,15 +228,15 @@ export default function App() {
                 >
                   <span>
                     {showAllProjects
-                      ? "SHOW TOP 3 PROJECTS"
+                      ? "SHOW TOP 3"
                       : `VIEW ALL PROJECTS (${projects.items.length})`}
                   </span>
-                  <ArrowRight size={15} />
+                  <ArrowRight size={14} />
                 </button>
               </div>
 
               <div className="projects-grid">
-                {visibleProjects.map((project) => (
+                {visibleProjects.map((project, idx) => (
                   <article key={project.number} className="project-card">
                     <div className="project-card-header">
                       <span className="project-number">{project.number}</span>
@@ -228,29 +264,7 @@ export default function App() {
                       {project.imageUrl ? (
                         <img src={project.imageUrl} alt={`${project.title} preview`} />
                       ) : (
-                        <>
-                          <div className="mockup-top-bar">
-                            <span>{project.title}</span>
-                            <div className="mockup-dots" aria-hidden="true">
-                              <span />
-                              <span />
-                              <span />
-                            </div>
-                          </div>
-
-                          <div className="mockup-body">
-                            <p className="mockup-title">{project.category}</p>
-                            <p className="mockup-line">{project.highlights[0]}</p>
-                          </div>
-
-                          <div className="mockup-tech-list">
-                            {project.tech.slice(0, 4).map((item) => (
-                              <span key={item} className="tech-pill">
-                                {item}
-                              </span>
-                            ))}
-                          </div>
-                        </>
+                        <ProjectDeviceMockup project={project} index={idx} />
                       )}
                     </div>
 
@@ -261,16 +275,13 @@ export default function App() {
                             href={project.githubUrl}
                             target="_blank"
                             rel="noreferrer"
-                            className="link-chip"
+                            className="link-text"
                           >
                             <GitHubIcon size={12} />
                             <span>GitHub</span>
                           </a>
                         ) : (
-                          <span className="link-chip-placeholder" title="Add GitHub URL in portfolioData.js">
-                            <GitHubIcon size={12} />
-                            <span>[Add GitHub]</span>
-                          </span>
+                          <span className="link-placeholder">[Add GitHub]</span>
                         )}
 
                         {project.liveUrl ? (
@@ -278,16 +289,13 @@ export default function App() {
                             href={project.liveUrl}
                             target="_blank"
                             rel="noreferrer"
-                            className="link-chip"
+                            className="link-text"
                           >
                             <ExternalLink size={12} />
-                            <span>Live Demo</span>
+                            <span>Live</span>
                           </a>
                         ) : (
-                          <span className="link-chip-placeholder" title="Add Live URL in portfolioData.js">
-                            <ExternalLink size={12} />
-                            <span>[Add Demo]</span>
-                          </span>
+                          <span className="link-placeholder">[Add Demo]</span>
                         )}
                       </div>
 
@@ -306,7 +314,7 @@ export default function App() {
           </div>
         </section>
 
-        {/* Skills & Toolkit + Internship/Academic Snapshot */}
+        {/* Skills & Toolkit + Snapshot */}
         <section id="skills" className="skills-impact-section">
           <div className="container">
             <div className="split-grid">
@@ -318,17 +326,12 @@ export default function App() {
                     const IconComponent = skillIcons[group.icon] || Code2;
                     return (
                       <div key={group.label} className="skill-row">
-                        <div className="skill-row-header">
-                          <IconComponent size={16} className="skill-icon" />
-                          <span>{group.label}</span>
+                        <IconComponent size={16} className="skill-icon" />
+                        <span className="skill-label">{group.label}</span>
+                        <div className="skill-track" aria-hidden="true">
+                          <div className="skill-fill" style={{ width: "86%" }} />
                         </div>
-                        <div className="skill-tags">
-                          {group.items.map((item) => (
-                            <span key={item} className="skill-tag">
-                              {item}
-                            </span>
-                          ))}
-                        </div>
+                        <div className="skill-subitems">{group.items.join(" · ")}</div>
                       </div>
                     );
                   })}
@@ -357,10 +360,10 @@ export default function App() {
                     <p className="quote-text">
                       {impact.quote.text
                         ? impact.quote.text
-                        : "[ Quote Placeholder — Add your favorite engineering quote or personal motto in src/data/portfolioData.js ]"}
+                        : "[ Quote Placeholder — Add your favorite engineering quote in src/data/portfolioData.js ]"}
                     </p>
                     <p className="quote-author">
-                      {impact.quote.author ? impact.quote.author : "— ADD AUTHOR"}
+                      {impact.quote.author ? impact.quote.author : "ADD AUTHOR"}
                     </p>
                   </div>
                 </div>
@@ -369,15 +372,14 @@ export default function App() {
           </div>
         </section>
 
-        {/* Internship Experience */}
+        {/* Internships */}
         <section id="experience" className="experience-section">
           <div className="container">
             <h2 className="section-title">{internships.heading}</h2>
             <div className="accent-bar" />
-            <p className="projects-intro" style={{ maxWidth: "600px" }}>
+            <p className="projects-intro" style={{ maxWidth: "560px" }}>
               {internships.intro}
             </p>
-
             <div className="exp-grid">
               {internships.items.map((item) => (
                 <article key={item.company} className="exp-card">
@@ -407,13 +409,13 @@ export default function App() {
                     <p className="edu-meta">{edu.institution}</p>
                     <p className="edu-meta">
                       {edu.detail}
-                      {edu.year ? `  ·  ${edu.year}` : ""}
+                      {edu.year ? ` · ${edu.year}` : ""}
                     </p>
                   </div>
                 ))}
               </div>
 
-              <div className="vertical-divider" aria-hidden="true" style={{ minHeight: "180px" }} />
+              <div className="vertical-divider" aria-hidden="true" style={{ minHeight: "170px" }} />
 
               <div>
                 <h2 className="section-title">{educationAndCerts.certsHeading}</h2>
@@ -432,12 +434,16 @@ export default function App() {
         </section>
       </main>
 
-      {/* Let's Connect / Footer */}
+      {/* Let's Connect Footer */}
       <footer id="contact" className="contact-section">
         <div className="container">
           <div className="contact-grid">
             <div>
-              <h2 className="section-title">{contact.heading}</h2>
+              <h2 className="section-title">
+                LET&apos;S
+                <br />
+                CONNECT
+              </h2>
               <div className="accent-bar" />
               <p className="contact-availability">{contact.availability}</p>
             </div>
@@ -456,16 +462,6 @@ export default function App() {
               </div>
 
               <div className="contact-row">
-                <Phone size={18} className="contact-icon" />
-                <div>
-                  <div className="contact-label">PHONE</div>
-                  <div className="contact-value">
-                    <a href={`tel:${contact.phone.replace(/\s+/g, "")}`}>{contact.phone}</a>
-                  </div>
-                </div>
-              </div>
-
-              <div className="contact-row">
                 <GitHubIcon size={18} className="contact-icon" />
                 <div>
                   <div className="contact-label">GITHUB</div>
@@ -473,6 +469,16 @@ export default function App() {
                     <a href={contact.github} target="_blank" rel="noreferrer">
                       {contact.githubDisplay}
                     </a>
+                  </div>
+                </div>
+              </div>
+
+              <div className="contact-row">
+                <Phone size={18} className="contact-icon" />
+                <div>
+                  <div className="contact-label">PHONE</div>
+                  <div className="contact-value">
+                    <a href={`tel:${contact.phone.replace(/\s+/g, "")}`}>{contact.phone}</a>
                   </div>
                 </div>
               </div>
@@ -504,7 +510,7 @@ export default function App() {
 
             <a href={`mailto:${contact.email}`} className="cta-box">
               <p className="cta-text">{contact.ctaText}</p>
-              <ArrowRight size={20} className="cta-arrow" />
+              <ArrowRight size={18} className="cta-arrow" />
             </a>
           </div>
         </div>
@@ -546,7 +552,7 @@ export default function App() {
               ))}
             </ul>
 
-            <div className="mockup-tech-list" style={{ marginTop: "18px" }}>
+            <div className="tech-pill-list">
               {selectedProject.tech.map((item) => (
                 <span key={item} className="tech-pill">
                   {item}
@@ -561,16 +567,13 @@ export default function App() {
                     href={selectedProject.githubUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="link-chip"
+                    className="link-text"
                   >
-                    <GitHubIcon size={12} />
+                    <GitHubIcon size={13} />
                     <span>GitHub Repo</span>
                   </a>
                 ) : (
-                  <span className="link-chip-placeholder">
-                    <GitHubIcon size={12} />
-                    <span>[Add GitHub URL]</span>
-                  </span>
+                  <span className="link-placeholder">[Add GitHub URL]</span>
                 )}
 
                 {selectedProject.liveUrl ? (
@@ -578,16 +581,13 @@ export default function App() {
                     href={selectedProject.liveUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="link-chip"
+                    className="link-text"
                   >
-                    <ExternalLink size={12} />
+                    <ExternalLink size={13} />
                     <span>Live Demo</span>
                   </a>
                 ) : (
-                  <span className="link-chip-placeholder">
-                    <ExternalLink size={12} />
-                    <span>[Add Live Demo URL]</span>
-                  </span>
+                  <span className="link-placeholder">[Add Live Demo URL]</span>
                 )}
               </div>
             </div>
