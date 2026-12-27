@@ -386,6 +386,7 @@ button {
   display: flex;
   align-items: flex-start;
   gap: 14px;
+  min-height: 56px;
 }
 
 .project-number {
